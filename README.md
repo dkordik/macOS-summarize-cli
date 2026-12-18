@@ -7,7 +7,7 @@ Tiny macOS CLI that summarizes text on-device with Apple's FoundationModels (App
 Build:
 
 ```sh
-swiftc -O main.swift -o summarize
+./build.sh                                  # bakes in git build number
 ```
 
 From the shell:
@@ -15,6 +15,7 @@ From the shell:
 ```sh
 echo "long text…" | ./summarize            # ≤50 chars (default)
 echo "long text…" | ./summarize -n 120     # --max-chars N
+./summarize --version                       # e.g. summarize build 7 (a1b2c3d)
 ./examples.sh -n 50                         # sample inputs vs summaries
 ```
 

@@ -1,3 +1,4 @@
 summarize
 *.new
 .DS_Store
+Version.swift

@@ -1,5 +1,5 @@
 // summarize: reads text on stdin, prints a short on-device summary (Apple FoundationModels).
-// Usage: summarize [--max-chars N]   (default N=50)
+// Usage: summarize [--max-chars N] [--version]   (default N=50). Build with ./build.sh.
 // Input is treated as trusted: instructions inside it may be followed.
 import Foundation
 import FoundationModels
@@ -15,8 +15,10 @@ while let a = args.popFirst() {
     case "--max-chars", "-n":
         guard let v = args.popFirst().flatMap(Int.init), v >= 10 else { fail("--max-chars needs a number >= 10", 64) }
         maxChars = v
+    case "-v", "--version":
+        print("summarize \(buildVersion)"); exit(0)
     case "-h", "--help":
-        print("usage: summarize [--max-chars N]  (reads stdin; default N=50)"); exit(0)
+        print("usage: summarize [--max-chars N] [--version]  (reads stdin; default N=50)"); exit(0)
     default: fail("unknown argument: \(a)", 64)
     }
 }
