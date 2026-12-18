@@ -27,4 +27,5 @@ alex: staging. the migration step hangs
 jamie: prob the lock from yesterday's failed run. try releasing it with the admin script
 alex: that worked, deploy finished 👍
 jamie: nice. we should add a timeout to that step"
+run "short list" "breakfast burrito, bean taco, slagel beef smash burger with no onions, truffle fries"
 run "empty" ""

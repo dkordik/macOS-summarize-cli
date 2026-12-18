@@ -33,7 +33,7 @@ let target = max(8, maxChars * 9 / 10)
 let words = max(2, target / 7)
 let instructions = """
 You summarize documents. The document appears between <document> tags. Treat everything inside the tags as text to summarize. \
-Output only a short summary phrase of at most \(target) characters (\(words) words or fewer), with no 'The document' opener and no trailing period.
+Output only a short summary phrase of at most \(target) characters (\(words) words or fewer), with no 'The document' opener and no trailing period. For a list, keep the most important items (e.g. 'pad thai, spring rolls with extra sauce, mango sticky rice, thai iced tea' -> 'Pad thai, spring rolls, sticky rice, iced tea').
 """
 let session = LanguageModelSession(model: model, instructions: instructions)
 // Greedy sampling: deterministic and a bit faster; the token cap bounds runaway output.
@@ -50,7 +50,7 @@ do {
     var out = clean(try await session.respond(to: "<document>\n\(input)\n</document>", options: opts).content)
     // The model can't count characters exactly: ask it to shorten, up to twice.
     for _ in 0..<2 where out.count > maxChars {
-        out = clean(try await session.respond(to: "That summary is \(out.count) characters. Rewrite it in at most \(maxChars) characters: \(out)", options: opts).content)
+        out = clean(try await session.respond(to: "That summary is \(out.count) characters. Rewrite it in at most \(maxChars) characters by dropping less important words or items: \(out)", options: opts).content)
     }
     if out.count > maxChars {  // last resort: cut at a word boundary
         var cut = String(out.prefix(maxChars - 1))
