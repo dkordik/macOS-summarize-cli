@@ -7,7 +7,7 @@ Tiny macOS CLI that summarizes text on-device with Apple's FoundationModels (App
 Build:
 
 ```sh
-./build.sh                                  # bakes in git build number
+./build.sh
 ```
 
 From the shell:
